@@ -1,11 +1,16 @@
 [package]
 name = "utopia-locale"
-description = "Translations lookup compatible with utopia-php/locale."
+description = "Translations with utopia-php/locale semantics: languages, default and fallback locales, placeholders."
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license = "BSD-3-Clause"
 
 [dependencies]
-serde_json = { version = "1", features = ["raw_value", "preserve_order", "float_roundtrip"] }
-tracing = "0.1"
+indexmap = "2"
+php-std = { version = "0.1.0", git = "https://github.com/utopia-rs/php-std" }
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal", "fs"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal", "fs", "rt"] }
