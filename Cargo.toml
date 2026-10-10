@@ -1,6 +1,6 @@
 [package]
 name = "utopia-locale"
-description = "Translations with utopia-php/locale semantics: languages, default and fallback locales, placeholders."
+description = "Translations: languages, default and fallback locales, and placeholders."
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
@@ -14,3 +14,6 @@ tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time",
 
 [dev-dependencies]
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "signal", "fs", "rt"] }
+
+[package.metadata.utopia]
+php-sync = "81b7c2fea5755cd9dd7f465dd2721aaaa773d59e"
