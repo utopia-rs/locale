@@ -11,9 +11,9 @@
 
 [package]
 edition = "2024"
-rust-version = "1.97"
+rust-version = "1.100"
 name = "utopia-locale"
-version = "0.1.0"
+version = "0.1.1"
 build = false
 publish = true
 autolib = false
@@ -23,11 +23,11 @@ autotests = false
 autobenches = false
 description = "Translations: languages, default and fallback locales, and placeholders."
 readme = "README.md"
-license = "BSD-3-Clause"
+license = "MIT"
 repository = "https://github.com/appwrite/appwrite"
 
 [package.metadata.utopia]
-category = "utilities"
+category = "processing"
 php-sync = "8262340175d02fc1f4a905dd5b81498c4eb5006c"
 
 [lib]
@@ -42,19 +42,62 @@ version = "2"
 features = ["serde"]
 
 [dependencies.php-std]
-version = "0.1.0"
+version = "0.1.2"
+default-features = false
 package = "utopia-php-std"
 
 [dependencies.serde]
 version = "1"
+features = ["derive"]
 
 [dependencies.serde_json]
-version = "1"
+version = "1.0.157"
 features = [
     "raw_value",
     "preserve_order",
     "float_roundtrip",
+    "unbounded_depth",
 ]
 
 [dependencies.thiserror]
 version = "2"
+
+[lints.clippy]
+as_ptr_cast_mut = "warn"
+await_holding_refcell_ref = "warn"
+cloned_instead_of_copied = "warn"
+dbg_macro = "warn"
+debug_assert_with_mut_call = "warn"
+empty_drop = "warn"
+empty_structs_with_brackets = "warn"
+filter_map_next = "warn"
+flat_map_option = "warn"
+inconsistent_struct_constructor = "warn"
+inefficient_to_string = "warn"
+macro_use_imports = "warn"
+missing_safety_doc = "warn"
+path_buf_push_overwrite = "warn"
+ptr_cast_constness = "warn"
+rc_mutex = "warn"
+redundant_else = "warn"
+ref_option_ref = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+suspicious_xor_used_as_pow = "warn"
+todo = "warn"
+trait_duplication_in_bounds = "warn"
+try_err = "warn"
+type_repetition_in_bounds = "warn"
+undocumented_unsafe_blocks = "deny"
+unnecessary_safety_doc = "warn"
+verbose_bit_mask = "warn"
+verbose_file_reads = "warn"
+
+[lints.rust]
+meta_variable_misuse = "warn"
+missing_unsafe_on_extern = "warn"
+non_ascii_idents = "warn"
+redundant_lifetimes = "warn"
+unit_bindings = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+unused_import_braces = "warn"
+unused_lifetimes = "warn"
